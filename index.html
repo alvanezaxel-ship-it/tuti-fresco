@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuti-Fresco - Emprendimiento</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- MARQUESINA -->
+    <marquee class="marquesina-nombre" behavior="scroll" direction="left">
+        🍓🍍 ¡BIENVENIDOS A TUTI-FRESCO! - LA FRUTA MÁS HELADA, FRESCA Y DELICIOSA CON CHAMOY Y TAJÍN 🥭🍉
+    </marquee>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="contenedor-logo">
+            <img src="imagenes/logo.png" alt="Logo de Tuti-Fresco" class="logo-imagen">
+        </div>
+        <h1>TUTI-FRESCO</h1>
+        <p class="eslogan">"El sabor natural que te activa en el receso"</p>
+    </header>
+
+    <div class="contenedor-principal">
+
+        <!-- INFORMACIÓN -->
+        <section class="seccion-info">
+            <h2>Sobre Nuestro Emprendimiento</h2>
+            <p>
+                En <strong>Tuti-Fresco</strong> preparamos los mejores vasos de fruta de temporada seleccionada, 
+                servidos 100% helados e higiénicos con el toque exacto de limón, salsa Chamoy y polvo Tajín. 
+                ¡La mejor opción saludable y económica para tus recesos!
+            </p>
+        </section>
+
+        <!-- CATÁLOGO DE PRODUCTOS -->
+        <section class="seccion-catalogo">
+            <h2>Nuestros Productos y Precios</h2>
+            <div class="grid-catalogo">
+                <div class="tarjeta-producto"><span class="emoji">🍉</span><h3>Sandía</h3><p>2 unidades x $5.00</p></div>
+                <div class="tarjeta-producto"><span class="emoji">🍈</span><h3>Melón</h3><p>2 unidades x $2.50</p></div>
+                <div class="tarjeta-producto"><span class="emoji">🍍</span><h3>Piña de Azúcar</h3><p>2 unidades x $3.00</p></div>
+                <div class="tarjeta-producto"><span class="emoji">🥭</span><h3>Papaya</h3><p>1 unidad x $2.00</p></div>
+                <div class="tarjeta-producto"><span class="emoji">🍌</span><h3>Guineos</h3><p>2 manos x $3.00</p></div>
+                <div class="tarjeta-producto"><span class="emoji">🥭</span><h3>Mango</h3><p>5 unidades x $2.00</p></div>
+                <div class="tarjeta-producto"><span class="emoji">🍋</span><h3>Limón</h3><p>2 bolsas x $2.00</p></div>
+                <div class="tarjeta-producto"><span class="emoji">🌶️</span><h3>Chamoy Mega</h3><p>1 botella x $3.50</p></div>
+                <div class="tarjeta-producto"><span class="emoji">🧂</span><h3>Tajín Clásico</h3><p>1 frasco x $3.50</p></div>
+            </div>
+        </section>
+
+        <!-- SIMULADOR CON CÁLCULO DE TOTAL -->
+        <section class="seccion-simulador">
+            <h2>Arma tu Vaso en Vivo</h2>
+            <p class="instruccion">Haz clic en los ingredientes para agregarlos a tu vaso y calcular el precio total:</p>
+            
+            <div class="opciones-botones">
+                <!-- Botones de Frutas (Nombre, Color, Precio) -->
+                <button class="btn-opcion" onclick="agregarFruta('🍉 Sandía', '#ff5252', 2.50)">🍉 Sandía ($2.50)</button>
+                <button class="btn-opcion" onclick="agregarFruta('🍈 Melón', '#ffd54f', 1.25)">🍈 Melón ($1.25)</button>
+                <button class="btn-opcion" onclick="agregarFruta('🍍 Piña', '#fff176', 1.50)">🍍 Piña ($1.50)</button>
+                <button class="btn-opcion" onclick="agregarFruta('🥭 Papaya', '#ffb74d', 2.00)">🥭 Papaya ($2.00)</button>
+                <button class="btn-opcion" onclick="agregarFruta('🍌 Guineo', '#fff59d', 1.50)">🍌 Guineo ($1.50)</button>
+                <button class="btn-opcion" onclick="agregarFruta('🥭 Mango', '#ffa726', 0.40)">🥭 Mango ($0.40)</button>
+                
+                <!-- Botones de Toppings/Aderezos -->
+                <button class="btn-opcion" onclick="agregarAderezo('limon', 0.25)">🍋 Limón ($0.25)</button>
+                <button class="btn-opcion" onclick="agregarAderezo('chamoy', 0.50)">🌶️ Chamoy ($0.50)</button>
+                <button class="btn-opcion" onclick="agregarAderezo('tajin', 0.35)">🧂 Tajín ($0.35)</button>
+            </div>
+
+            <!-- Vaso visual -->
+            <div class="vaso-contenedor">
+                <div id="capa-chamoy" class="efecto-chamoy"></div>
+                <div id="capa-tajin" class="efecto-tajin"></div>
+                <div id="capa-limon" class="efecto-limon"></div>
+                <div id="vaso-contenido" class="vaso-interior"></div>
+            </div>
+
+            <!-- CAJA DE TOTAL ACUMULADO -->
+            <div class="caja-total">
+                <h3>Total a Pagar: $<span id="precio-total">0.00</span></h3>
+            </div>
+
+            <button class="btn-vaciar" onclick="vaciarVaso()">Reiniciar Vaso</button>
+        </section>
+
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
